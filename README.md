@@ -10,13 +10,12 @@ Three experiments from **Introduction to Computational Intelligence** at Amirkab
 
 ## Original results and the revised evaluation
 
-| Experiment | Original submission | Revised workflow |
+| Experiment | Original version | Revised workflow |
 |---|---|---|
 | CIFAR-10 | 82.11% baseline and 90.47% revised CNN. Both runs reused the official test set as validation. | A controlled residual-network comparison with a separate validation split and checkpoint selection by validation loss. |
 | IDC histopathology | The report gives ROC AUC 0.9634 and reports F1 above 0.90 after a patch-level split and class balancing. | Split by patient, weight the training loss, preserve validation and test prevalence, and evaluate the selected model once on test. |
 | Image captioning | The report shows examples with occasional relevant words but weak grammar. It reports about 48% training and 40% validation next-token accuracy after 22 epochs. | Rebuild an image-disjoint Flickr8k experiment from source data and evaluate greedy captions with corpus BLEU-4 and saved examples. |
 
-The revised scripts passed Python compilation. Dataset-backed runs and model runtime checks are pending. The historical numbers describe the original submission and should be interpreted with the limitations above.
 
 ![Original CIFAR-10 learning curves using the official test set as validation](figures/original-cifar-training.png)
 
