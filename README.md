@@ -6,22 +6,23 @@ Three experiments from **Introduction to Computational Intelligence** at Amirkab
 **Instructor:** Professor Farzaneh Abdollahi  
 **Completed and presented:** Monday, January 13, 2025
 
-[Technical report](report/report.pdf) · [LaTeX source](report/report.tex) · [Submission audit](report/submission-audit.md) · [Original Prezi presentation](https://prezi.com/view/cHmArJie0Vp6zuwJ8TlK/?referral_token=qtYWxAlnB3FN)
+[Technical report](report/report.pdf) · [LaTeX source](report/report.tex) · [Prezi presentation](https://prezi.com/view/cHmArJie0Vp6zuwJ8TlK/?referral_token=qtYWxAlnB3FN)
 
-## Original results and the revised evaluation
+## Results
 
-| Experiment | Original version | Revised workflow |
-|---|---|---|
-| CIFAR-10 | 82.11% baseline and 90.47% revised CNN. Both runs reused the official test set as validation. | A controlled residual-network comparison with a separate validation split and checkpoint selection by validation loss. |
-| IDC histopathology | The report gives ROC AUC 0.9634 and reports F1 above 0.90 after a patch-level split and class balancing. | Split by patient, weight the training loss, preserve validation and test prevalence, and evaluate the selected model once on test. |
-| Image captioning | The report shows examples with occasional relevant words but weak grammar. It reports about 48% training and 40% validation next-token accuracy after 22 epochs. | Rebuild an image-disjoint Flickr8k experiment from source data and evaluate greedy captions with corpus BLEU-4 and saved examples. |
+| Experiment | Reported coursework result |
+|---|---|
+| CIFAR-10 | The baseline reached 82.11% accuracy and the residual CNN reached 90.47%. Both runs used the official test split for validation. |
+| IDC histopathology | The patch classifier reached ROC AUC 0.9634 after patch-level splitting and class balancing. |
+| Image captioning | Validation next-token accuracy reached approximately 40% after 22 epochs. Generated captions often identified scene cues but contained grammatical errors. |
 
+![CIFAR-10 learning curves; validation uses the official test split](figures/original-cifar-training.png)
 
-![Original CIFAR-10 learning curves using the official test set as validation](figures/original-cifar-training.png)
-
-## Reproduce the workflows
+## Run the experiments
 
 Use Python 3.11 or 3.12 in a virtual environment. A GPU is recommended for full training. The examples below assume a shell in the repository root.
+
+The scripts use separate CIFAR-10 validation data, patient-disjoint histopathology splits, and image-disjoint Flickr8k splits. The table above reports coursework runs. Full training with these splits has yet to be verified.
 
 ### CIFAR-10
 
@@ -52,6 +53,6 @@ python -m pip install -r requirements-caption.txt
 python caption.py data/flickr8k/Images data/flickr8k/captions.txt
 ```
 
-The first run downloads ImageNet ResNet50 weights. Outputs include the image split, training vocabulary, best decoder checkpoint, held-out metrics and generated captions with references. The original combined-data training run used artifacts absent from the submission archive.
+The first run downloads ImageNet ResNet50 weights. Outputs include the image split, training vocabulary, best decoder checkpoint, held-out metrics and generated captions with references.
 
 To rebuild the report, run `pdflatex report.tex` twice from inside `report/`. Generated outputs and datasets are excluded by `.gitignore`.
