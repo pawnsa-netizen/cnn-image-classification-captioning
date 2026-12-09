@@ -1,0 +1,2 @@
+-r requirements-tensorflow.txt
+nltk>=3.9,<4
